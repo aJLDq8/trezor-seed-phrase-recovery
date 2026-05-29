@@ -1,0 +1,17 @@
+{
+  "name": "trezorseed",
+  "version": "1.0.0",
+  "description": "Trezor seed phrase recovery at the word level: locate a missing or mistyped word in a 12 or 24 word BIP39 backup, verify the checksum against the official wordlist and rebuild the mnemonic offline.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "trezor-seed-phrase": "bin/trezor-seed-phrase.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test",
+    "build": "node --experimental-strip-types --check bin/trezor-seed-phrase.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
