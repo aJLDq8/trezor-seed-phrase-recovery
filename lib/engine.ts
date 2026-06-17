@@ -6,3 +6,11 @@ export interface RecoveryCandidate {
   word: string;
   mnemonic: string[];
   checksumHex: string;
+}
+
+export interface RecoveryReport {
+  valid: boolean;
+  length: number;
+  missingIndex: number;
+  candidates: RecoveryCandidate[];
+  checksumHex: string;
