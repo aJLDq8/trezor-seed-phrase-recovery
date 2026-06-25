@@ -14,3 +14,10 @@ export interface RecoveryReport {
   missingIndex: number;
   candidates: RecoveryCandidate[];
   checksumHex: string;
+}
+
+export class Wordlist {
+  private readonly indexByWord: Map<string, number>;
+  private readonly wordByIndex: string[];
+
+  constructor(words: readonly string[]) {
