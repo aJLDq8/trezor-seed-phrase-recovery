@@ -14,3 +14,11 @@ function parseArgs(argv: readonly string[]): CliOptions {
   let mnemonic = "";
   let json = false;
   const positional: string[] = [];
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--wordlist") {
+      wordlistPath = argv[i + 1] ?? "";
+      i += 1;
+      continue;
+    }
