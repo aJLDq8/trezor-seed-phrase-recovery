@@ -16,3 +16,13 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 Pass the mnemonic as positional arguments and mark the unknown word with `?`:
 
+```sh
+trezor-seed-phrase --wordlist bip39.txt abandon ability able about above absent absorb abstract absurd abuse access accident
+```
+
+Use `--json` for machine-readable candidate output.
+
+## Output
+
+![Trezor Seed Phrase Recovery — Missing Word & Checksum Fixer output summary](screenshots/trezor-seed-view1-12244c.png)
+
