@@ -26,3 +26,12 @@ Use `--json` for machine-readable candidate output.
 
 ![Trezor Seed Phrase Recovery — Missing Word & Checksum Fixer output summary](screenshots/trezor-seed-view1-12244c.png)
 
+For a missing word the tool prints each valid candidate with its wordlist index and checksum, followed by the rebuilt mnemonic. A checksum mismatch exits with a non-zero status.
+
+## Development
+
+```text
+package.json
+tsconfig.json
+bin/trezor-seed-phrase.ts
+lib/engine.ts
