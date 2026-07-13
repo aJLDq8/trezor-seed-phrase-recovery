@@ -44,3 +44,12 @@ Run the checks locally with Node 22 and no third-party packages:
 ```sh
 node --test
 node --experimental-strip-types --check bin/trezor-seed-phrase.ts
+```
+
+## Limitations
+
+Recovery is limited to a single missing or mistyped word in a 12 to 24 word BIP39 backup. The wordlist must be supplied as a local file; no network access is performed. Two or more unknown words are not resolved.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
