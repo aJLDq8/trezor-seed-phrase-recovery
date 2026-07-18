@@ -21,3 +21,11 @@ export class Wordlist {
   private readonly wordByIndex: string[];
 
   constructor(words: readonly string[]) {
+    if (words.length !== 2048) {
+      throw new Error(`BIP39 wordlist must contain 2048 words; received ${words.length}.`);
+    }
+    this.indexByWord = new Map();
+    this.wordByIndex = [];
+    for (let i = 0; i < words.length; i += 1) {
+      const word = normalizeWord(words[i]);
+      if (this.indexByWord.has(word)) {
