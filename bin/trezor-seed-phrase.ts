@@ -22,3 +22,11 @@ function parseArgs(argv: readonly string[]): CliOptions {
       i += 1;
       continue;
     }
+    if (arg === "--json") {
+      json = true;
+      continue;
+    }
+    if (arg.startsWith("--wordlist=")) {
+      wordlistPath = arg.slice("--wordlist=".length);
+      continue;
+    }
