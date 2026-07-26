@@ -14,3 +14,11 @@ export function normalizeWord(raw: string): string {
 export function parseMnemonic(input: string): ParsedMnemonic {
   const rawTokens = input.trim().split(/\s+/).filter((token) => token.length > 0);
   const words: string[] = [];
+  let missingIndex = -1;
+
+  for (let i = 0; i < rawTokens.length; i += 1) {
+    const token = rawTokens[i];
+    if (token === "?" || token === "_" || token === "*") {
+      if (missingIndex !== -1) {
+        throw new Error("Only one missing word placeholder is supported per mnemonic.");
+      }
