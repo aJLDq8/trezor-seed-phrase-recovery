@@ -22,3 +22,11 @@ export function parseMnemonic(input: string): ParsedMnemonic {
       if (missingIndex !== -1) {
         throw new Error("Only one missing word placeholder is supported per mnemonic.");
       }
+      missingIndex = i;
+      words.push("");
+      continue;
+    }
+    words.push(normalizeWord(token));
+  }
+
+  if (!VALID_LENGTHS.includes(words.length)) {
