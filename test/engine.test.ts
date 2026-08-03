@@ -6,3 +6,10 @@ import { parseMnemonic } from "../lib/format.ts";
 const SAMPLE_WORDS = [
   "abandon",
   "ability",
+  "able",
+  "about",
+  "above",
+  "absent",
+  "absorb",
+  "abstract",
+  "absurd",
