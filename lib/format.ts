@@ -30,3 +30,11 @@ export function parseMnemonic(input: string): ParsedMnemonic {
   }
 
   if (!VALID_LENGTHS.includes(words.length)) {
+    throw new Error(
+      `Mnemonic must contain 12, 15, 18, 21 or 24 words; received ${words.length}.`
+    );
+  }
+
+  return {
+    words,
+    length: words.length,
