@@ -29,3 +29,11 @@ export class Wordlist {
     for (let i = 0; i < words.length; i += 1) {
       const word = normalizeWord(words[i]);
       if (this.indexByWord.has(word)) {
+        throw new Error(`Duplicate word in wordlist: ${word}`);
+      }
+      this.indexByWord.set(word, i);
+      this.wordByIndex.push(word);
+    }
+  }
+
+  static fromText(text: string): Wordlist {
