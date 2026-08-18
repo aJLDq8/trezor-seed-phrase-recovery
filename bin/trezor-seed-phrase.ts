@@ -30,3 +30,11 @@ function parseArgs(argv: readonly string[]): CliOptions {
       wordlistPath = arg.slice("--wordlist=".length);
       continue;
     }
+    positional.push(arg);
+  }
+
+  mnemonic = positional.join(" ");
+  if (!wordlistPath) {
+    throw new Error("Missing --wordlist <path> argument.");
+  }
+  if (!mnemonic) {
