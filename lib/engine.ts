@@ -37,3 +37,11 @@ export class Wordlist {
   }
 
   static fromText(text: string): Wordlist {
+    const words = text
+      .split(/\r?\n/)
+      .map((line) => normalizeWord(line))
+      .filter((line) => line.length > 0);
+    return new Wordlist(words);
+  }
+
+  indexOf(word: string): number {
