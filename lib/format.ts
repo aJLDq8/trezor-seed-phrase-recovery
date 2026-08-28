@@ -38,3 +38,11 @@ export function parseMnemonic(input: string): ParsedMnemonic {
   return {
     words,
     length: words.length,
+    hasMissing: missingIndex !== -1,
+    missingIndex,
+  };
+}
+
+export function formatMnemonic(words: readonly string[], groupSize = 6): string {
+  const groups: string[] = [];
+  for (let i = 0; i < words.length; i += groupSize) {
