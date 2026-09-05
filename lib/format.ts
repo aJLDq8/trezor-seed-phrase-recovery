@@ -46,3 +46,11 @@ export function parseMnemonic(input: string): ParsedMnemonic {
 export function formatMnemonic(words: readonly string[], groupSize = 6): string {
   const groups: string[] = [];
   for (let i = 0; i < words.length; i += groupSize) {
+    groups.push(words.slice(i, i + groupSize).join(" "));
+  }
+  return groups.join("\n");
+}
+
+export function formatCandidate(index: number, word: string, checksumHex: string): string {
+  return `${String(index).padStart(2, "0")}. ${word.padEnd(10)} checksum=${checksumHex}`;
+}
