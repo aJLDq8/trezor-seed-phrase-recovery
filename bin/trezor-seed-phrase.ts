@@ -38,3 +38,10 @@ function parseArgs(argv: readonly string[]): CliOptions {
     throw new Error("Missing --wordlist <path> argument.");
   }
   if (!mnemonic) {
+    throw new Error("Missing mnemonic words as positional arguments.");
+  }
+  return { wordlistPath, mnemonic, json };
+}
+
+function main(): void {
+  const options = parseArgs(process.argv.slice(2));
