@@ -36,3 +36,10 @@ const SAMPLE_WORDS = [
   "admit",
   "adult",
   "advance",
+];
+
+function buildWordlist(): Wordlist {
+  const words: string[] = [];
+  for (let i = 0; i < 2048; i += 1) {
+    if (i < SAMPLE_WORDS.length) {
+      words.push(SAMPLE_WORDS[i]);
