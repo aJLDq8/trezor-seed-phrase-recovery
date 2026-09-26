@@ -45,3 +45,11 @@ function parseArgs(argv: readonly string[]): CliOptions {
 
 function main(): void {
   const options = parseArgs(process.argv.slice(2));
+  const wordlistText = readFileSync(options.wordlistPath, "utf8");
+  const wordlist = Wordlist.fromText(wordlistText);
+  const engine = new RecoveryEngine(wordlist);
+  const report = engine.recover(options.mnemonic);
+
+  if (options.json) {
+    process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    return;
