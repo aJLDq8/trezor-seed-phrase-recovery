@@ -53,3 +53,11 @@ function main(): void {
   if (options.json) {
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
     return;
+  }
+
+  if (!report.valid) {
+    process.stdout.write("No valid checksum candidate found.\n");
+    process.exitCode = 1;
+    return;
+  }
+
