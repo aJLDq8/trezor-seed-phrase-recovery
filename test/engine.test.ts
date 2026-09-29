@@ -43,3 +43,11 @@ function buildWordlist(): Wordlist {
   for (let i = 0; i < 2048; i += 1) {
     if (i < SAMPLE_WORDS.length) {
       words.push(SAMPLE_WORDS[i]);
+    } else {
+      words.push(`word${i}`);
+    }
+  }
+  return new Wordlist(words);
+}
+
+function buildValidMnemonic(wordlist: Wordlist): string[] {
