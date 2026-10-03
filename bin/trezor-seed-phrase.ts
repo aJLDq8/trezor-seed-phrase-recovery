@@ -61,3 +61,11 @@ function main(): void {
     return;
   }
 
+  if (report.missingIndex >= 0) {
+    process.stdout.write(
+      `Missing word at position ${report.missingIndex + 1}; ${report.candidates.length} candidate(s) found.\n\n`
+    );
+    for (const candidate of report.candidates) {
+      process.stdout.write(`${formatCandidate(candidate.index, candidate.word, candidate.checksumHex)}\n`);
+    }
+    process.stdout.write(`\n${formatMnemonic(report.candidates[0].mnemonic)}\n`);
