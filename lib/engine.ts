@@ -45,3 +45,10 @@ export class Wordlist {
   }
 
   indexOf(word: string): number {
+    const found = this.indexByWord.get(normalizeWord(word));
+    return found === undefined ? -1 : found;
+  }
+
+  has(word: string): boolean {
+    return this.indexOf(word) !== -1;
+  }
