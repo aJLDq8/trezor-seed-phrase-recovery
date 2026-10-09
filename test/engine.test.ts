@@ -51,3 +51,10 @@ function buildWordlist(): Wordlist {
 }
 
 function buildValidMnemonic(wordlist: Wordlist): string[] {
+  const entropy = Buffer.from("00".repeat(16), "hex");
+  const checksum = checksumHexFromEntropy(entropy, 4);
+  const bits = "0".repeat(entropyBitsForLength(12)) + checksum;
+  const indices: number[] = [];
+  for (let i = 0; i < bits.length; i += 11) {
+    indices.push(Number.parseInt(bits.slice(i, i + 11), 2));
+  }
