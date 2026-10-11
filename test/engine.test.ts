@@ -66,3 +66,10 @@ test("checksum validation accepts a constructed valid mnemonic", () => {
   const engine = new RecoveryEngine(wordlist);
   const words = buildValidMnemonic(wordlist);
   assert.equal(engine.validate(words), true);
+});
+
+test("recovery finds the missing word and repairs the checksum", () => {
+  const wordlist = buildWordlist();
+  const engine = new RecoveryEngine(wordlist);
+  const words = buildValidMnemonic(wordlist);
+  const damaged = words.slice();
