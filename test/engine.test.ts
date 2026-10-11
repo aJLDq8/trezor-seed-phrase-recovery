@@ -58,3 +58,11 @@ function buildValidMnemonic(wordlist: Wordlist): string[] {
   for (let i = 0; i < bits.length; i += 11) {
     indices.push(Number.parseInt(bits.slice(i, i + 11), 2));
   }
+  return indices.map((index) => wordlist.wordAt(index));
+}
+
+test("checksum validation accepts a constructed valid mnemonic", () => {
+  const wordlist = buildWordlist();
+  const engine = new RecoveryEngine(wordlist);
+  const words = buildValidMnemonic(wordlist);
+  assert.equal(engine.validate(words), true);
