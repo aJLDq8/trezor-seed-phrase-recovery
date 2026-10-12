@@ -52,3 +52,11 @@ export class Wordlist {
   has(word: string): boolean {
     return this.indexOf(word) !== -1;
   }
+
+  wordAt(index: number): string {
+    if (!Number.isInteger(index) || index < 0 || index >= this.wordByIndex.length) {
+      throw new Error(`Wordlist index out of range: ${index}`);
+    }
+    return this.wordByIndex[index];
+  }
+}
