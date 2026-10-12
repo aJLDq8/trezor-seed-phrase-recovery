@@ -69,3 +69,11 @@ function main(): void {
       process.stdout.write(`${formatCandidate(candidate.index, candidate.word, candidate.checksumHex)}\n`);
     }
     process.stdout.write(`\n${formatMnemonic(report.candidates[0].mnemonic)}\n`);
+    return;
+  }
+
+  process.stdout.write("Checksum valid.\n");
+  process.stdout.write(`${formatMnemonic(report.candidates[0].mnemonic)}\n`);
+}
+
+main();
