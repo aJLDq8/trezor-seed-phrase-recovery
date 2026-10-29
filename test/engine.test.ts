@@ -73,3 +73,11 @@ test("recovery finds the missing word and repairs the checksum", () => {
   const engine = new RecoveryEngine(wordlist);
   const words = buildValidMnemonic(wordlist);
   const damaged = words.slice();
+  damaged[5] = "?";
+  const parsed = parseMnemonic(damaged.join(" "));
+  assert.equal(parsed.hasMissing, true);
+  assert.equal(parsed.missingIndex, 5);
+  const report = engine.recover(damaged.join(" "));
+  assert.equal(report.valid, true);
+  assert.ok(report.candidates.some((candidate) => candidate.word === words[5]));
+});
