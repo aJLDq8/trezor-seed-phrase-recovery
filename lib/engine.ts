@@ -60,3 +60,11 @@ export class Wordlist {
     return this.wordByIndex[index];
   }
 }
+
+export function entropyBitsForLength(length: number): number {
+  if (length === 12) return 128;
+  if (length === 15) return 160;
+  if (length === 18) return 192;
+  if (length === 21) return 224;
+  if (length === 24) return 256;
+  throw new Error(`Unsupported mnemonic length: ${length}`);
