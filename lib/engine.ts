@@ -76,3 +76,11 @@ export function checksumBitsForLength(length: number): number {
 
 export function indicesToBits(indices: readonly number[]): string {
   let bits = "";
+  for (const index of indices) {
+    if (!Number.isInteger(index) || index < 0 || index > 2047) {
+      throw new Error(`Word index out of range: ${index}`);
+    }
+    bits += index.toString(2).padStart(11, "0");
+  }
+  return bits;
+}
