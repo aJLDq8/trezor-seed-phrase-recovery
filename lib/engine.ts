@@ -68,3 +68,11 @@ export function entropyBitsForLength(length: number): number {
   if (length === 21) return 224;
   if (length === 24) return 256;
   throw new Error(`Unsupported mnemonic length: ${length}`);
+}
+
+export function checksumBitsForLength(length: number): number {
+  return entropyBitsForLength(length) / 32;
+}
+
+export function indicesToBits(indices: readonly number[]): string {
+  let bits = "";
