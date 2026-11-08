@@ -84,3 +84,10 @@ export function indicesToBits(indices: readonly number[]): string {
   }
   return bits;
 }
+
+export function bitsToIndices(bits: string): number[] {
+  if (bits.length % 11 !== 0) {
+    throw new Error("Bit string length must be a multiple of 11.");
+  }
+  const indices: number[] = [];
+  for (let i = 0; i < bits.length; i += 11) {
