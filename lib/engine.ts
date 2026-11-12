@@ -91,3 +91,11 @@ export function bitsToIndices(bits: string): number[] {
   }
   const indices: number[] = [];
   for (let i = 0; i < bits.length; i += 11) {
+    indices.push(Number.parseInt(bits.slice(i, i + 11), 2));
+  }
+  return indices;
+}
+
+export function checksumHexFromEntropy(entropy: Buffer, checksumBits: number): string {
+  const digest = createHash("sha256").update(entropy).digest();
+  const bitString = digest
