@@ -99,3 +99,11 @@ export function bitsToIndices(bits: string): number[] {
 export function checksumHexFromEntropy(entropy: Buffer, checksumBits: number): string {
   const digest = createHash("sha256").update(entropy).digest();
   const bitString = digest
+    .toString("hex")
+    .split("")
+    .map((char) => Number.parseInt(char, 16).toString(2).padStart(4, "0"))
+    .join("");
+  return bitString.slice(0, checksumBits);
+}
+
+export function entropyFromBits(bits: string): Buffer {
