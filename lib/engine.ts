@@ -107,3 +107,11 @@ export function checksumHexFromEntropy(entropy: Buffer, checksumBits: number): s
 }
 
 export function entropyFromBits(bits: string): Buffer {
+  const byteLength = bits.length / 8;
+  const bytes: number[] = [];
+  for (let i = 0; i < bits.length; i += 8) {
+    bytes.push(Number.parseInt(bits.slice(i, i + 8), 2));
+  }
+  return Buffer.from(bytes.slice(0, byteLength));
+}
+
