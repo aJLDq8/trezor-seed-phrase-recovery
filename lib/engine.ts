@@ -115,3 +115,10 @@ export function entropyFromBits(bits: string): Buffer {
   return Buffer.from(bytes.slice(0, byteLength));
 }
 
+export class RecoveryEngine {
+  private readonly wordlist: Wordlist;
+
+  constructor(wordlist: Wordlist) {
+    this.wordlist = wordlist;
+  }
+
