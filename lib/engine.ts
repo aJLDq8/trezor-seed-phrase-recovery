@@ -130,3 +130,11 @@ export class RecoveryEngine {
       return false;
     }
   }
+
+  verify(words: readonly string[]): string {
+    const entropyBits = entropyBitsForLength(words.length);
+    const checksumBits = checksumBitsForLength(words.length);
+    const indices: number[] = [];
+    for (const word of words) {
+      const index = this.wordlist.indexOf(word);
+      if (index === -1) {
