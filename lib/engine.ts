@@ -122,3 +122,11 @@ export class RecoveryEngine {
     this.wordlist = wordlist;
   }
 
+  validate(words: readonly string[]): boolean {
+    try {
+      this.verify(words);
+      return true;
+    } catch {
+      return false;
+    }
+  }
