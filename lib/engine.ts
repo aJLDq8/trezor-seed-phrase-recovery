@@ -138,3 +138,11 @@ export class RecoveryEngine {
     for (const word of words) {
       const index = this.wordlist.indexOf(word);
       if (index === -1) {
+        throw new Error(`Word not found in BIP39 wordlist: ${word}`);
+      }
+      indices.push(index);
+    }
+    const bits = indicesToBits(indices);
+    const entropy = entropyFromBits(bits.slice(0, entropyBits));
+    const expected = checksumHexFromEntropy(entropy, checksumBits);
+    const actual = bits.slice(entropyBits, entropyBits + checksumBits);
