@@ -154,3 +154,10 @@ export class RecoveryEngine {
 
   recover(input: string): RecoveryReport {
     const parsed = parseMnemonic(input);
+    const words = parsed.words;
+    const entropyBits = entropyBitsForLength(parsed.length);
+    const checksumBits = checksumBitsForLength(parsed.length);
+    const candidates: RecoveryCandidate[] = [];
+
+    if (parsed.hasMissing) {
+      const missingIndex = parsed.missingIndex;
