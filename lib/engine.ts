@@ -146,3 +146,11 @@ export class RecoveryEngine {
     const entropy = entropyFromBits(bits.slice(0, entropyBits));
     const expected = checksumHexFromEntropy(entropy, checksumBits);
     const actual = bits.slice(entropyBits, entropyBits + checksumBits);
+    if (expected !== actual) {
+      throw new Error(`Checksum mismatch: expected ${expected}, received ${actual}.`);
+    }
+    return actual;
+  }
+
+  recover(input: string): RecoveryReport {
+    const parsed = parseMnemonic(input);
