@@ -161,3 +161,11 @@ export class RecoveryEngine {
 
     if (parsed.hasMissing) {
       const missingIndex = parsed.missingIndex;
+      for (let candidateIndex = 0; candidateIndex < 2048; candidateIndex += 1) {
+        const candidateWord = this.wordlist.wordAt(candidateIndex);
+        const trial = words.slice();
+        trial[missingIndex] = candidateWord;
+        const indices = trial.map((word) => this.wordlist.indexOf(word));
+        if (indices.some((index) => index === -1)) {
+          continue;
+        }
