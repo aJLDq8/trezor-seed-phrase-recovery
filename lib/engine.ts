@@ -169,3 +169,11 @@ export class RecoveryEngine {
         if (indices.some((index) => index === -1)) {
           continue;
         }
+        const bits = indicesToBits(indices);
+        const entropy = entropyFromBits(bits.slice(0, entropyBits));
+        const expected = checksumHexFromEntropy(entropy, checksumBits);
+        const actual = bits.slice(entropyBits, entropyBits + checksumBits);
+        if (expected === actual) {
+          candidates.push({
+            index: candidateIndex,
+            word: candidateWord,
