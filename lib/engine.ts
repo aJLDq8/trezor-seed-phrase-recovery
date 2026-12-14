@@ -177,3 +177,11 @@ export class RecoveryEngine {
           candidates.push({
             index: candidateIndex,
             word: candidateWord,
+            mnemonic: trial,
+            checksumHex: actual,
+          });
+        }
+      }
+      return {
+        valid: candidates.length > 0,
+        length: parsed.length,
