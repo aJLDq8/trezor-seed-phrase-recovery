@@ -185,3 +185,10 @@ export class RecoveryEngine {
       return {
         valid: candidates.length > 0,
         length: parsed.length,
+        missingIndex,
+        candidates,
+        checksumHex: candidates.length > 0 ? candidates[0].checksumHex : "",
+      };
+    }
+
+    const checksumHex = this.verify(words);
