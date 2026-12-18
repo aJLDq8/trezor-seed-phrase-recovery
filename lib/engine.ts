@@ -192,3 +192,11 @@ export class RecoveryEngine {
     }
 
     const checksumHex = this.verify(words);
+    return {
+      valid: true,
+      length: parsed.length,
+      missingIndex: -1,
+      candidates: [
+        {
+          index: this.wordlist.indexOf(words[0]),
+          word: words[0],
