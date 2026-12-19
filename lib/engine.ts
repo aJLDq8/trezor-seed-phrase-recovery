@@ -200,3 +200,11 @@ export class RecoveryEngine {
         {
           index: this.wordlist.indexOf(words[0]),
           word: words[0],
+          mnemonic: words.slice(),
+          checksumHex,
+        },
+      ],
+      checksumHex,
+    };
+  }
+}
